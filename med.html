@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicine Information</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fc;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    max-width: 400px;
+    margin: auto;
+}
+
+select {
+    padding: 8px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #2c3e50;
+}
+
+p {
+    font-size: 14px;
+    color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<select onchange="changeLanguage(this.value)">
+    <option value="en">English</option>
+    <option value="hi">Hindi</option>
+    <option value="te">Telugu</option>
+</select>
+
+<h2 id="title">Medicine Information</h2>
+
+<p><strong id="nameLabel">Medicine Name:</strong> <span id="name">Paracetamol</span></p>
+
+<p><strong id="useLabel">Usage:</strong> <span id="usage">Used to reduce fever and pain.</span></p>
+
+<p><strong id="doseLabel">Dosage:</strong> <span id="dosage">Take 1 tablet after food.</span></p>
+
+<p><strong id="warnLabel">Warning:</strong> <span id="warning">Do not exceed 4 tablets per day.</span></p>
+
+<p><strong id="expiryLabel">Expiry Date:</strong> <span id="expiry">31-12-2026</span></p>
+
+</div>
+
+<script>
+
+const translations = {
+
+    en: {
+        title: "Medicine Information",
+        nameLabel: "Medicine Name:",
+        useLabel: "Usage:",
+        doseLabel: "Dosage:",
+        warnLabel: "Warning:",
+        expiryLabel: "Expiry Date:",
+        name: "Paracetamol",
+        usage: "Used to reduce fever and pain.",
+        dosage: "Take 1 tablet after food.",
+        warning: "Do not exceed 4 tablets per day.",
+        expiry: "31-12-2026"
+    },
+
+    hi: {
+        title: "दवा की जानकारी",
+        nameLabel: "दवा का नाम:",
+        useLabel: "उपयोग:",
+        doseLabel: "खुराक:",
+        warnLabel: "चेतावनी:",
+        expiryLabel: "समाप्ति तिथि:",
+        name: "पेरासिटामोल",
+        usage: "बुखार और दर्द कम करने के लिए उपयोग की जाती है।",
+        dosage: "खाना खाने के बाद 1 गोली लें।",
+        warning: "दिन में 4 गोलियों से अधिक न लें।",
+        expiry: "31-12-2026"
+    },
+
+    te: {
+        title: "ఔషధ సమాచారం",
+        nameLabel: "ఔషధ పేరు:",
+        useLabel: "వినియోగం:",
+        doseLabel: "మోతాదు:",
+        warnLabel: "హెచ్చరిక:",
+        expiryLabel: "గడువు తేదీ:",
+        name: "ప్యారాసిటమాల్",
+        usage: "జ్వరం మరియు నొప్పిని తగ్గించడానికి ఉపయోగిస్తారు.",
+        dosage: "భోజనం చేసిన తరువాత 1 గోలి తీసుకోండి.",
+        warning: "రోజుకు 4 గోళీలకు మించి తీసుకోకండి.",
+        expiry: "31-12-2026"
+    }
+};
+
+function changeLanguage(lang) {
+    document.getElementById("title").innerText = translations[lang].title;
+    document.getElementById("nameLabel").innerText = translations[lang].nameLabel;
+    document.getElementById("useLabel").innerText = translations[lang].useLabel;
+    document.getElementById("doseLabel").innerText = translations[lang].doseLabel;
+    document.getElementById("warnLabel").innerText = translations[lang].warnLabel;
+    document.getElementById("expiryLabel").innerText = translations[lang].expiryLabel;
+    document.getElementById("name").innerText = translations[lang].name;
+    document.getElementById("usage").innerText = translations[lang].usage;
+    document.getElementById("dosage").innerText = translations[lang].dosage;
+    document.getElementById("warning").innerText = translations[lang].warning;
+    document.getElementById("expiry").innerText = translations[lang].expiry;
+}
+
+</script>
+
+</body>
+</html>
